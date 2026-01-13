@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Capvest AI Trading — Secure Access</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css "/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c1427;
+      --fg: #d1d5db;
+      --accent: #fbbf24;
+      --green: #34d399;
+      --red: #f87171;
+      --card-bg: #1a2238;
+      --nav-bg: #1a2238;
+      --border: #2d3748;
+      --shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font);
+    }
+
+    body {
+      background: linear-gradient(135deg, #0c1427, #0f172a);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 70px;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .login-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 15%),
+                  radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 15%);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(26, 34, 56, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .support-badge, .settings-icon, .notification-icon {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      padding: 6px;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .settings-icon, .notification-icon {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--red);
+      color: white;
+      font-size: 0.65rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .page { display: none; }
+    .page.active { 
+      display: block; 
+      animation: fadeIn 0.4s ease; 
+    }
+    @keyframes fadeIn { 
+      from { opacity: 0; } 
+      to { opacity: 1; } 
+    }
+
+    h1 { 
+      font-size: 1.9rem; 
+      margin: 22px 0 20px; 
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    h2 { 
+      font-size: 1.45rem; 
+      margin: 26px 0 18px; 
+      color: var(--fg); 
+      font-weight: 700;
+    }
+    h3 { 
+      font-size: 1.25rem; 
+      margin: 22px 0 14px; 
+      color: var(--green); 
+      font-weight: 600;
+    }
+    p { margin-bottom: 16px; font-size: 0.98rem; opacity: 0.93; }
+
+    .highlight { color: var(--green); font-weight: 600; }
+    .risk-high { color: var(--red); font-weight: 600; }
+    .risk-medium { color: #fbbf24; font-weight: 600; }
+    .risk-low { color: var(--green); font-weight: 600; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      color: #0c1427;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+    .btn:hover { 
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .form-group { margin: 18px 0; }
+    .form-group label { 
+      display: block; 
+      margin-bottom: 10px; 
+      font-weight: 600; 
+      font-size: 0.98rem; 
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(26, 34, 56, 0.7);
+      color: var(--fg);
+      font-size: 1.02rem;
+    }
+    .form-control:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    /* LOGIN PAGE */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: rgba(26, 34, 56, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-logo {
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .login-title {
+      font-size: 1.8rem;
+      color: white;
+      margin: 0;
+    }
+
+    .login-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 10px 0 20px;
+    }
+
+    .login-form,
+    .signup-form {
+      margin: 20px 0;
+    }
+
+    .input-group {
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .input-label {
+      display: block;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 40px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .input-field::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .login-btn {
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .signup-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .lang-selector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .telegram-icon {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #0088cc;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* LANGUAGE MODAL */
+    .language-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s;
+    }
+    .language-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .language-content {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 350px;
+      border: 1px solid var(--border);
+    }
+    .language-option {
+      padding: 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+      color: var(--fg);
+    }
+    .language-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* UNIVERSAL MODAL */
+    .universal-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease;
+    }
+    .universal-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-content {
+      background: linear-gradient(145deg, #1a2238, #1e293b);
+      border-radius: 18px;
+      padding: 30px;
+      width: 92%;
+      max-width: 380px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+    .universal-modal.active .modal-content {
+      transform: scale(1);
+    }
+    .modal-text {
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      opacity: 0.95;
+    }
+    .modal-btn {
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      color: #0c1427;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      width: 100%;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 10px;
+    }
+    .modal-btn:hover {
+      opacity: 0.92;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(251, 191, 36, 0.2);
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      background: linear-gradient(145deg, #1a2238, #1e293b);
+      color: var(--green);
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 0.98rem;
+      z-index: 9998;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.3s;
+    }
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* PACKAGE CARDS */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .package-card {
+      background: rgba(26, 34, 56, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .package-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .package-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .package-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .package-investment {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white;
+      font-family: var(--mono);
+    }
+    .package-earnings {
+      font-size: 1.1rem;
+      margin: 10px 0;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .package-risk {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    /* CONFIRMATION CARD */
+    .confirmation-card {
+      background: rgba(26, 34, 56, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 24px 0;
+      text-align: center;
+    }
+    .confirmation-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 16px 0;
+    }
+
+    /* TICKER */
+    .ticker-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 22px 0;
+      overflow: hidden;
+    }
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: scroll 28s linear infinite;
+    }
+    .ticker-item {
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-up { color: var(--green); }
+    .ticker-down { color: var(--red); }
+
+    /* DASHBOARD METRICS */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .metric-card {
+      background: rgba(26, 34, 56, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 10px 0;
+      font-family: var(--mono);
+      color: white;
+    }
+    .metric-label {
+      font-size: 0.88rem;
+      opacity: 0.85;
+    }
+
+    /* USER INFO CARD */
+    .user-info-card {
+      text-align: center;
+      padding: 20px;
+      background: rgba(26, 34, 56, 0.6);
+      border-radius: 14px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+    }
+    .user-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+      margin: 10px 0;
+    }
+    .user-id {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      font-family: var(--mono);
+    }
+
+    /* ACTIVITY FEED - REMOVED FROM DASHBOARD */
+
+    /* NETWORK SELECTOR */
+    .network-selector {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+    .network-btn {
+      padding: 8px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .network-btn.active {
+      background: var(--accent);
+      color: #0c1427;
+      border-color: var(--accent);
+    }
+
+    .wallet-display {
+      font-family: var(--mono);
+      word-break: break-all;
+      font-size: 1.05rem;
+      margin: 14px 0;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      cursor: pointer;
+    }
+
+    /* CERTIFICATION BADGE */
+    .certification {
+      text-align: center;
+      padding: 20px;
+      background: rgba(26, 34, 56, 0.5);
+      border-radius: 14px;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+    }
+    .cert-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.8rem;
+      color: var(--green);
+    }
+
+    /* TRUSTED BY */
+    .trusted-by {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .trusted-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+      opacity: 0.7;
+    }
+    .trusted-logos i {
+      font-size: 1.8rem;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      z-index: 1000;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 10px;
+      width: 62px;
+      opacity: 0.7;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+    .nav-btn i {
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    /* FOOTER FOR AUTH PAGES — FIXED AT BOTTOM */
+    .auth-footer {
+      text-align: center;
+      padding: 14px 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      background: #0c1427;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    .hidden { display: none !important; }
+
+    /* TRADING INFO SECTION */
+    .trading-info-section {
+      padding: 40px 16px;
+      background: linear-gradient(145deg, #0f172a, #1a2238);
+      border-top: 1px solid var(--border);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.1rem;
+      margin: 0 0 24px;
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .feature-card {
+      background: rgba(26, 34, 56, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 30px 0;
+    }
+
+    .comparison-col {
+      background: rgba(26, 34, 56, 0.5);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .comparison-header {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+
+    .comparison-list {
+      list-style: none;
+    }
+    .comparison-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .comparison-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: bold;
+    }
+    .comparison-list.red li::before {
+      content: "✗";
+      color: var(--red);
+    }
+
+    .faq-item {
+      margin: 20px 0;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: white;
+    }
+    .faq-answer {
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 40px 0;
+      opacity: 0.6;
+    }
+
+    .cta-banner {
+      text-align: center;
+      padding: 30px;
+      background: rgba(251, 191, 36, 0.08);
+      border-radius: 16px;
+      margin: 40px 0;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+    .cta-banner h3 {
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .logout-btn {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: opacity 0.2s;
+    }
+    .logout-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* SCROLL ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-card,
+    .package-card,
+    .metric-card,
+    .comparison-col {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .feature-card.appear { opacity: 1; transform: translateY(0); }
+    .package-card.appear { opacity: 1; transform: translateY(0); }
+    .metric-card.appear { opacity: 1; transform: translateY(0); }
+    .comparison-col.appear { opacity: 1; transform: translateY(0); }
+
+    .feature-card:nth-child(2) { transition-delay: 0.1s; }
+    .feature-card:nth-child(3) { transition-delay: 0.2s; }
+
+    .package-card:nth-child(2) { transition-delay: 0.05s; }
+    .package-card:nth-child(3) { transition-delay: 0.1s; }
+    .package-card:nth-child(4) { transition-delay: 0.15s; }
+    .package-card:nth-child(5) { transition-delay: 0.2s; }
+    .package-card:nth-child(6) { transition-delay: 0.25s; }
+    .package-card:nth-child(7) { transition-delay: 0.3s; }
+
+    .card:hover,
+    .package-card:hover,
+    .btn:hover,
+    .feature-card:hover {
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.15) !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+
+    .login-card,
+    .signup-card {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28), transform 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .login-card.appear,
+    .signup-card.appear {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav { display: none; }
+      .auth-footer { display: none; }
+      body { padding-bottom: 24px; }
+      .container { padding: 24px; }
+      h1 { font-size: 2.3rem; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .comparison-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .feature-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Notification Styles */
+    .notification-item {
+      display: flex;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .notification-icon-box {
+      margin-right: 14px;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+    .notification-content h3 {
+      margin: 0 0 6px;
+      color: white;
+    }
+    .notification-content p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOAST -->
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <!-- LANGUAGE MODAL -->
+  <div class="language-modal" id="languageModal">
+    <div class="language-content">
+      <h3 style="text-align: center; margin-bottom: 20px; color: var(--accent);">Select Language</h3>
+      <div class="language-option" data-lang="en">English</div>
+      <div class="language-option" data-lang="es">Español</div>
+      <div class="language-option" data-lang="fr">Français</div>
+      <div class="language-option" data-lang="de">Deutsch</div>
+      <div class="language-option" data-lang="pt">Português</div>
+    </div>
+  </div>
+  <!-- UNIVERSAL MODAL -->
+  <div class="universal-modal" id="universalModal">
+    <div class="modal-content">
+      <div class="modal-text" id="modalMessage">Message</div>
+      <button class="modal-btn" id="modalButton1">OK</button>
+      <button class="modal-btn" id="modalButton2" style="display:none;">Sign Up Now</button>
+    </div>
+  </div>
+
+  <!-- LOADING MODAL -->
+  <div class="universal-modal" id="loadingModal">
+    <div class="modal-content">
+      <div class="modal-text" id="loadingText">Processing…</div>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="login-bg"></div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo"><i class="fas fa-brain"></i></div>
+          <h1 class="login-title">Capvest AI Trading</h1>
+          <p class="login-subtitle">Welcome to Capvest AI Trading</p>
+        </div>
+
+        <div class="lang-selector" id="langSelector"><i class="fas fa-globe-americas"></i> English</div>
+        <div class="telegram-icon" id="telegramIcon"><i class="fab fa-telegram-plane"></i></div>
+
+        <form id="loginForm" class="login-form">
+          <div class="input-group">
+            <label class="input-label">E-mail</label>
+            <input type="email" id="loginEmail" class="input-field" placeholder="E-mail" required>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <input type="password" id="loginPassword" class="input-field" placeholder="Password" required>
+            <span class="toggle-password" id="togglePassword"><i class="far fa-eye"></i></span>
+          </div>
+          <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="signup-link">Don't have an account? <a href="#" id="showSignup">Sign Up</a></div>
+      </div>
+    </div>
+    <div class="auth-footer">
+      © 2026 Capvest AI Trading. All Rights Reserved.
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signup-page" class="page">
+    <div class="login-bg"></div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo"><i class="fas fa-brain"></i></div>
+          <h1 class="login-title">Capvest AI Trading</h1>
+          <p class="login-subtitle">Create Your Account</p>
+        </div>
+
+        <div class="lang-selector" id="langSelector2"><i class="fas fa-globe-americas"></i> English</div>
+        <div class="telegram-icon" id="telegramIcon2"><i class="fab fa-telegram-plane"></i></div>
+
+        <form id="signupForm" class="signup-form">
+          <div class="input-group">
+            <label class="input-label">Full Name</label>
+            <input type="text" id="signupName" class="input-field" placeholder="Full Name" required>
+          </div>
+          <div class="input-group">
+            <label class="input-label">E-mail</label>
+            <input type="email" id="signupEmail" class="input-field" placeholder="E-mail" required>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <input type="password" id="signupPassword" class="input-field" placeholder="Password" required>
+            <span class="toggle-password" id="toggleSignupPassword"><i class="far fa-eye"></i></span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="input-field" placeholder="Confirm Password" required>
+          </div>
+          <button type="submit" class="login-btn">Create Account</button>
+        </form>
+
+        <div class="signup-link">Already have an account? <a href="#" id="showLogin">Sign In</a></div>
+      </div>
+    </div>
+    <div class="auth-footer">
+      © 2026 Capvest AI Trading. All Rights Reserved.
+    </div>
+  </div>
+
+  <!-- TRADING INFO SECTION -->
+  <div id="authInfoSection" class="page" style="padding: 0; margin: 0; background: transparent;">
+    <div class="trading-info-section">
+      <h2 class="section-title" id="infoTitle">Trade Smarter with Capvest AI</h2>
+      <p class="section-subtitle" id="infoSubtitle">Discover the tools and technologies that power our next-generation trading platform. Whether you're a beginner or a seasoned investor, the trading bots give you the edge with intelligent automation, data-driven insights, and seamless control.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-brain"></i></div>
+          <h3 class="feature-title" id="feature1Title">Advanced AI Predictions</h3>
+          <p id="feature1Desc">Our algorithms analyze billions of data points in real-time to identify patterns and predict market movements with unmatched precision.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-robot"></i></div>
+          <h3 class="feature-title" id="feature2Title">Automated Trading Engine</h3>
+          <p id="feature2Desc">Set your preferences and let Capvest AI execute trades for you 24/7, with speed and efficiency that no human can match.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3 class="feature-title" id="feature3Title">Take Control of Your Financial Future</h3>
+          <p id="feature3Desc">Our platform is built for speed, intelligence, and precision. Whether you're new to trading or looking to upgrade your strategy, Capvest AI gives you everything you need to succeed right from day one.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="comparison-grid">
+        <div class="comparison-col">
+          <h3 class="comparison-header" id="withAIHeader">Trading with Capvest AI</h3>
+          <ul class="comparison-list" id="withAIList">
+            <li>Real-time AI market analysis</li>
+            <li>Fully automated 24/7 trading</li>
+            <li>Access to crypto, forex, and stocks in one platform</li>
+            <li>Risk management tools with smart stop-loss and take-profit</li>
+            <li>Beginner-friendly with expert-level strategies</li>
+            <li>No emotional trading, just data-driven decisions</li>
+            <li>Faster execution and better entry and exit points</li>
+          </ul>
+        </div>
+        <div class="comparison-col">
+          <h3 class="comparison-header" id="withoutAIHeader">Trading without Capvest AI</h3>
+          <ul class="comparison-list red" id="withoutAIList">
+            <li>Missed opportunities due to slow manual research</li>
+            <li>High emotional bias and inconsistent decision-making</li>
+            <li>Limited access to diversified markets</li>
+            <li>No automation, trades only happen when you're online</li>
+            <li>No predictive insights, reactive not proactive</li>
+            <li>Harder to manage risk without intelligent tools</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-banner" id="ctaBanner">
+        <h3 id="ctaTitle">Ready to Trade Smarter with Us?</h3>
+        <p id="ctaDesc">Join thousands of users who trust our AI to find opportunities, manage risk, and automate profits 24/7.</p>
+      </div>
+
+      <h3 style="text-align: center; margin: 40px 0 24px; color: var(--accent);" id="faqHeader">Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <div class="faq-question" id="faq1Q">What is Capvest AI and how does it work?</div>
+        <div class="faq-answer" id="faq1A">Capvest AI is a trading platform that combines quantum computing with artificial intelligence to analyze market data and execute trades. By leveraging quantum algorithms, it processes vast amounts of information rapidly and identifies trading opportunities that may be missed by traditional systems. The platform is designed to be user-friendly and accessible to both novice and experienced traders.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" id="faq2Q">Is it suitable for beginners?</div>
+        <div class="faq-answer" id="faq2A">Yes, Capvest AI is designed with an intuitive interface that simplifies trading for users of all experience levels. Automated trading bots manage trades on behalf of users, reducing the need for deep market knowledge, while support is available to guide setup and usage.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" id="faq3Q">What is the minimum deposit required to start trading with Capvest AI?</div>
+        <div class="faq-answer" id="faq3A">A minimum deposit of $50 is required to activate trading and access the platform’s features.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" id="faq4Q">How secure is the Capvest AI platform?</div>
+        <div class="faq-answer" id="faq4A">Capvest AI emphasizes data security and user privacy by implementing strong protective measures to safeguard user information and trading activity.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" id="faq5Q">Is Capvest AI affiliated with Elon Musk or endorsed by him?</div>
+        <div class="faq-answer" id="faq5A">Capvest AI is not affiliated with or endorsed by Elon Musk. Any online claims suggesting such endorsements are false and not associated with the platform.</div>
+      </div>
+    </div>
+  </div>
+  <!-- CONFIRMATION PAGE -->
+  <div id="confirmation-page" class="page">
+    <h1>Confirm Investment Plan</h1>
+    <div class="confirmation-card">
+      <h2 id="confirm-plan-name">Starter Plan</h2>
+      <div class="confirmation-amount" id="confirm-amount">$100</div>
+      <p id="confirm-earnings">Weekly Earnings: $30 – $45</p>
+      <p>You are about to activate this investment plan.</p>
+      <button class="btn" id="confirm-invest-btn">Confirm & Proceed</button>
+    </div>
+    <button class="btn btn-outline" onclick="navigateTo('packages')">← Back to Plans</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <header style="display: none;" id="mainHeader">
+    <div class="logo"><i class="fas fa-brain"></i> Capvest AI Trading</div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <div class="support-badge" id="telegramSupport"><i class="fas fa-headset"></i></div>
+      <div class="settings-icon" id="settingsIcon"><i class="fas fa-cog"></i></div>
+      <div class="notification-icon" id="notificationIcon">
+        <i class="fas fa-bell"></i>
+        <div class="notification-badge" id="notificationBadge">1</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="display: none;" id="mainContainer">
+    <!-- TRADING PAGE -->
+    <div id="trading-page" class="page">
+      <h1>AI-Powered Capital Growth Engine</h1>
+      
+      <p>Capvest AI Trading is a regulated algorithmic investment platform powered by adaptive machine learning models trained on 7 years of global market data. Our system executes systematic strategies across crypto, forex, and commodities with institutional-grade risk controls.</p>
+
+      <div class="certification">
+        <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+        <h3>Certified AI Trading Platform</h3>
+        <p>Verified by independent auditors for security, performance, and compliance.</p>
+      </div>
+
+      <div class="trusted-by">
+        <h3>Trusted By Leading Institutions</h3>
+        <div class="trusted-logos">
+          <i class="fab fa-bitcoin"></i>
+          <i class="fab fa-ethereum"></i>
+          <i class="fas fa-exchange-alt"></i>
+          <i class="fas fa-chart-line"></i>
+          <i class="fas fa-shield-alt"></i>
+          <i class="fas fa-lock"></i>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="metric-card"><div class="metric-label">Win Rate</div><div class="metric-value">92.4%</div></div>
+        <div class="metric-card"><div class="metric-label">Avg Weekly Return</div><div class="metric-value">29.7%</div></div>
+        <div class="metric-card"><div class="metric-label">Max Drawdown</div><div class="metric-value">3.2%</div></div>
+        <div class="metric-card"><div class="metric-label">Trades/Day</div><div class="metric-value">142</div></div>
+      </div>
+
+      <div class="ticker-container">
+        <div class="ticker" id="marketTicker"></div>
+      </div>
+
+      <div class="card">
+        <h2>How Our AI Works</h2>
+        <p><strong>Data Ingestion:</strong> Real-time feeds from 50+ exchanges, news APIs, and on-chain analytics.</p>
+        <p><strong>Signal Generation:</strong> Ensemble of LSTM, Transformer, and Reinforcement Learning models.</p>
+        <p><strong>Risk Management:</strong> Dynamic position sizing, volatility-adjusted stop-losses, correlation hedging.</p>
+        <p><strong>Execution:</strong> Smart order routing across venues to minimize slippage and market impact.</p>
+      </div>
+
+      <div class="card">
+        <h2>Live System Activity</h2>
+        <div id="liveActivityFeed"></div>
+      </div>
+
+      <button class="btn" onclick="navigateTo('packages')">View Investment Plans</button>
+    </div>
+
+    <!-- PACKAGES PAGE -->
+    <div id="packages-page" class="page">
+      <h1>Managed Investment Plans</h1>
+      <p>Select an institutional-grade investment plan tailored to your risk profile and capital size. All plans include daily rebalancing, weekly profit distribution, and 24/7 monitoring.</p>
+
+      <div class="packages-grid">
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Micro</div>
+            <span class="risk-low package-risk">Low Risk</span>
+          </div>
+          <div class="package-investment">$50</div>
+          <div class="package-earnings">Weekly Earnings: $15 – $20</div>
+          <p>Entry-level plan for cautious investors testing AI trading.</p>
+          <button class="btn" onclick="selectPackage(50, 'Micro', '$15 – $20')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Starter</div>
+            <span class="risk-low package-risk">Low Risk</span>
+          </div>
+          <div class="package-investment">$100</div>
+          <div class="package-earnings">Weekly Earnings: $30 – $45</div>
+          <p>Conservative strategy for first-time investors.</p>
+          <button class="btn" onclick="selectPackage(100, 'Starter', '$30 – $45')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Momentum</div>
+            <span class="risk-low package-risk">Low Risk</span>
+          </div>
+          <div class="package-investment">$300</div>
+          <div class="package-earnings">Weekly Earnings: $100 – $150</div>
+          <p>Balanced exposure with enhanced momentum capture.</p>
+          <button class="btn" onclick="selectPackage(300, 'Momentum', '$100 – $150')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Growth</div>
+            <span class="risk-medium package-risk">Medium Risk</span>
+          </div>
+          <div class="package-investment">$500</div>
+          <div class="package-earnings">Weekly Earnings: $180 – $260</div>
+          <p>Aggressive growth with dynamic volatility adaptation.</p>
+          <button class="btn" onclick="selectPackage(500, 'Growth', '$180 – $260')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Accelerator</div>
+            <span class="risk-medium package-risk">Medium Risk</span>
+          </div>
+          <div class="package-investment">$1,000</div>
+          <div class="package-earnings">Weekly Earnings: $380 – $550</div>
+          <p>High-frequency strategy with cross-market arbitrage.</p>
+          <button class="btn" onclick="selectPackage(1000, 'Accelerator', '$380 – $550')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Elite</div>
+            <span class="risk-high package-risk">High Risk</span>
+          </div>
+          <div class="package-investment">$2,000</div>
+          <div class="package-earnings">Weekly Earnings: $800 – $1,200</div>
+          <p>Institutional-grade execution with dedicated AI instance.</p>
+          <button class="btn" onclick="selectPackage(2000, 'Elite', '$800 – $1,200')">Invest Now</button>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-title">Platinum</div>
+            <span class="risk-high package-risk">High Risk</span>
+          </div>
+          <div class="package-investment">$5,000</div>
+          <div class="package-earnings">Weekly Earnings: $2,200 – $3,000</div>
+          <p>Premium institutional plan with priority execution and personalized AI model.</p>
+          <button class="btn" onclick="selectPackage(5000, 'Platinum', '$2,200 – $3,000')">Invest Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboard-page" class="page">
+      <h1>Portfolio Dashboard</h1>
+      
+      <div class="user-info-card">
+        <div>Welcome,</div>
+        <div class="user-name" id="dashboard-user-name">Guest</div>
+        <div class="user-id" id="dashboard-user-id">ID: QAI-XXXX</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="metric-card">
+          <div class="metric-label">Total Balance</div>
+          <div class="metric-value" id="total-balance">$0.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">This Week's P&L</div>
+          <div class="metric-value" id="weekly-pnl">$0.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Active Plan</div>
+          <div class="metric-value" id="active-plan">None</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Next Distribution</div>
+          <div class="metric-value">Friday</div>
+        </div>
+      </div>
+
+      <div class="dashboard-actions">
+        <button class="btn" onclick="navigateTo('deposit')">Fund Account</button>
+        <button class="btn btn-outline" onclick="navigateTo('withdraw')">Withdraw</button>
+      </div>
+    </div>
+    <!-- SETTINGS PAGE -->
+    <div id="settings-page" class="page">
+      <h1>Account Settings</h1>
+      
+      <div class="card">
+        <h2>Profile Information</h2>
+        
+        <div class="form-group">
+          <label for="settingsEmail">Email Address</label>
+          <input type="email" id="settingsEmail" class="form-control" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label for="settingsName">Full Name</label>
+          <input type="text" id="settingsName" class="form-control" placeholder="Enter your full name">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Change Password</h2>
+        
+        <div class="form-group">
+          <label for="oldPassword">Current Password</label>
+          <input type="password" id="oldPassword" class="form-control" placeholder="Enter current password">
+        </div>
+        
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" class="form-control" placeholder="Confirm new password">
+        </div>
+      </div>
+
+      <button class="btn" id="updateSettingsBtn">Update Details</button>
+      <button class="logout-btn" id="logoutBtn" style="margin-top: 20px;">Log Out</button>
+      <button class="btn btn-outline" onclick="navigateTo('dashboard')" style="margin-top: 12px;">← Back to Dashboard</button>
+    </div>
+
+    <!-- NOTIFICATIONS PAGE -->
+    <div id="notifications-page" class="page">
+      <h1>Notifications</h1>
+      
+      <div id="notificationsList"></div>
+
+      <button class="btn btn-outline" onclick="navigateTo('dashboard')" style="margin-top: 20px;">← Back to Dashboard</button>
+    </div>
+
+    <!-- DEPOSIT PAGE -->
+    <div id="deposit-page" class="page">
+      <h1>Fund Your Account</h1>
+      <p>Send funds to activate your investment plan. Choose your preferred network below.</p>
+
+      <div class="network-selector">
+        <div class="network-btn active" data-network="usdt">USDT (TRC20)</div>
+        <div class="network-btn" data-network="btc">BTC</div>
+        <div class="network-btn" data-network="eth">ETH (ERC20)</div>
+        <div class="network-btn" data-network="sol">SOL</div>
+      </div>
+
+      <div id="walletDisplaySection"></div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Instructions</h3>
+        <p>1. Choose your investment plan and note the exact amount.</p>
+        <p>2. Select the network above and send funds to the displayed address.</p>
+        <p>3. Wait for 1 blockchain confirmation (~2-5 minutes).</p>
+        <p>4. Your dashboard will update automatically.</p>
+        <p><strong>Note:</strong> Deposits from centralized exchanges (Binance, Coinbase, etc.) are fully supported.</p>
+      </div>
+    </div>
+
+    <!-- WITHDRAW PAGE -->
+    <div id="withdraw-page" class="page">
+      <h1>Withdraw Funds</h1>
+      <p>Request a withdrawal to your external wallet. Processing time: 1–24 hours.</p>
+
+      <div class="card">
+        <h3>Withdrawal Instructions</h3>
+        <p><strong>Step 1:</strong> Ensure your account has sufficient available balance.</p>
+        <p><strong>Step 2:</strong> Enter your registered email and a valid USDT (TRC20) wallet address.</p>
+        <p><strong>Step 3:</strong> Specify the withdrawal amount (minimum $50).</p>
+        <p><strong>Step 4:</strong> Submit the request and check your email for a confirmation link.</p>
+        <p><strong>Step 5:</strong> Click the confirmation link to authorize the withdrawal.</p>
+        <p class="highlight" style="margin-top: 12px;">⚠️ For security, first-time withdrawals include a 1-hour hold period.</p>
+      </div>
+
+      <form id="withdrawForm">
+        <div class="form-group">
+          <label for="withdrawEmail">Registered Email</label>
+          <input type="email" id="withdrawEmail" class="form-control" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="withdrawWallet">Withdrawal Address (USDT TRC20)</label>
+          <input type="text" id="withdrawWallet" class="form-control" placeholder="Enter your TRC20 wallet" required>
+        </div>
+        <div class="form-group">
+          <label for="withdrawAmount">Amount (USD)</label>
+          <input type="number" id="withdrawAmount" class="form-control" placeholder="Minimum $50" min="50" step="1" required>
+        </div>
+        <button type="submit" class="btn">Submit Withdrawal Request</button>
+      </form>
+    </div>
+  </div>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" style="display: none;" id="mainNav">
+    <a href="#" class="nav-btn active" data-page="trading"><i class="fas fa-brain"></i><span>Trading</span></a>
+    <a href="#" class="nav-btn" data-page="packages"><i class="fas fa-layer-group"></i><span>Packages</span></a>
+    <a href="#" class="nav-btn" data-page="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="#" class="nav-btn" data-page="deposit"><i class="fas fa-plus"></i><span>Deposit</span></a>
+    <a href="#" class="nav-btn" data-page="withdraw"><i class="fas fa-minus"></i><span>Withdraw</span></a>
+  </nav>
+
+  <script>
+    // TRANSLATIONS - ALL "Quantum" → "Capvest"
+    const translations = {
+      en: {
+        welcome: "Welcome to Capvest AI Trading",
+        createAccount: "Create Your Account",
+        email: "E-mail",
+        password: "Password",
+        fullName: "Full Name",
+        confirmPassword: "Confirm Password",
+        signIn: "Sign In",
+        signUp: "Sign Up",
+        dontHaveAccount: "Don't have an account?",
+        alreadyHaveAccount: "Already have an account?",
+        creatingAccount: "Creating account…",
+        loggingIn: "Logging in…",
+        processing: "Processing…",
+        accountCreated: "Account created successfully",
+        accountNotRegistered: "Account not registered. Please sign up first",
+        confirmPlan: "Confirm Investment Plan",
+        confirmProceed: "Confirm & Proceed",
+        insufficientFunds: "Insufficient Funds",
+        insufficientMessage: "Your account balance is $0.00. Please deposit funds and try again.",
+        depositNow: "Deposit Now",
+        backToPlans: "← Back to Plans",
+        tradingTitle: "AI-Powered Capital Growth Engine",
+        packagesTitle: "Managed Investment Plans",
+        dashboardTitle: "Portfolio Dashboard",
+        depositTitle: "Fund Your Account",
+        withdrawTitle: "Withdraw Funds",
+        selectLanguage: "Select Language",
+        signUpNow: "Sign Up Now",
+        infoTitle: "Trade Smarter with Capvest AI",
+        infoSubtitle: "Discover the tools and technologies that power our next-generation trading platform. Whether you're a beginner or a seasoned investor, the trading bots give you the edge with intelligent automation, data-driven insights, and seamless control.",
+        feature1Title: "Advanced AI Predictions",
+        feature1Desc: "Our algorithms analyze billions of data points in real-time to identify patterns and predict market movements with unmatched precision.",
+        feature2Title: "Automated Trading Engine",
+        feature2Desc: "Set your preferences and let Capvest AI execute trades for you 24/7, with speed and efficiency that no human can match.",
+        feature3Title: "Take Control of Your Financial Future",
+        feature3Desc: "Our platform is built for speed, intelligence, and precision. Whether you're new to trading or looking to upgrade your strategy, Capvest AI gives you everything you need to succeed right from day one.",
+        withAIHeader: "Trading with Capvest AI",
+        withoutAIHeader: "Trading without Capvest AI",
+        ctaTitle: "Ready to Trade Smarter with Us?",
+        ctaDesc: "Join thousands of users who trust our AI to find opportunities, manage risk, and automate profits 24/7.",
+        faqHeader: "Frequently Asked Questions",
+        faq1Q: "What is Capvest AI and how does it work?",
+        faq1A: "Capvest AI is a trading platform that combines quantum computing with artificial intelligence to analyze market data and execute trades. By leveraging quantum algorithms, it processes vast amounts of information rapidly and identifies trading opportunities that may be missed by traditional systems. The platform is designed to be user-friendly and accessible to both novice and experienced traders.",
+        faq2Q: "Is it suitable for beginners?",
+        faq2A: "Yes, Capvest AI is designed with an intuitive interface that simplifies trading for users of all experience levels. Automated trading bots manage trades on behalf of users, reducing the need for deep market knowledge, while support is available to guide setup and usage.",
+        faq3Q: "What is the minimum deposit required to start trading with Capvest AI?",
+        faq3A: "A minimum deposit of $50 is required to activate trading and access the platform’s features.",
+        faq4Q: "How secure is the Capvest AI platform?",
+        faq4A: "Capvest AI emphasizes data security and user privacy by implementing strong protective measures to safeguard user information and trading activity.",
+        faq5Q: "Is Capvest AI affiliated with Elon Musk or endorsed by him?",
+        faq5A: "Capvest AI is not affiliated with or endorsed by Elon Musk. Any online claims suggesting such endorsements are false and not associated with the platform."
+      },
+      es: {
+        welcome: "Bienvenido a Capvest AI Trading",
+        createAccount: "Crea tu cuenta",
+        email: "Correo electrónico",
+        password: "Contraseña",
+        fullName: "Nombre completo",
+        confirmPassword: "Confirmar contraseña",
+        signIn: "Iniciar sesión",
+        signUp: "Registrarse",
+        dontHaveAccount: "¿No tienes una cuenta?",
+        alreadyHaveAccount: "¿Ya tienes una cuenta?",
+        creatingAccount: "Creando cuenta…",
+        loggingIn: "Iniciando sesión…",
+        processing: "Procesando…",
+        accountCreated: "Cuenta creada con éxito",
+        accountNotRegistered: "Cuenta no registrada. Regístrese primero",
+        confirmPlan: "Confirmar Plan de Inversión",
+        confirmProceed: "Confirmar y Proceder",
+        insufficientFunds: "Fondos Insuficientes",
+        insufficientMessage: "Su saldo es $0.00. Por favor, deposite fondos y vuelva a intentarlo.",
+        depositNow: "Depositar Ahora",
+        backToPlans: "← Volver a Planes",
+        tradingTitle: "Motor de Crecimiento de Capital con IA",
+        packagesTitle: "Planes de Inversión Gestionados",
+        dashboardTitle: "Panel de Cartera",
+        depositTitle: "Financia tu cuenta",
+        withdrawTitle: "Retirar fondos",
+        selectLanguage: "Seleccionar idioma",
+        signUpNow: "Registrarse Ahora",
+        infoTitle: "Opere de forma más inteligente con Capvest AI",
+        infoSubtitle: "Descubra las herramientas y tecnologías que impulsan nuestra plataforma de trading de próxima generación. Ya sea que sea principiante o un inversor experimentado, los bots de trading le dan la ventaja con automatización inteligente, información basada en datos y control perfecto.",
+        feature1Title: "Predicciones Avanzadas de IA",
+        feature1Desc: "Nuestros algoritmos analizan miles de millones de puntos de datos en tiempo real para identificar patrones y predecir movimientos del mercado con precisión incomparable.",
+        feature2Title: "Motor de Trading Automatizado",
+        feature2Desc: "Establezca sus preferencias y deje que Capvest AI ejecute operaciones por usted las 24 horas, los 7 días de la semana, con velocidad y eficiencia que ningún humano puede igualar.",
+        feature3Title: "Tome el control de su futuro financiero",
+        feature3Desc: "Nuestra plataforma está diseñada para la velocidad, la inteligencia y la precisión. Ya sea que sea nuevo en el trading o busque mejorar su estrategia, Capvest AI le brinda todo lo que necesita para tener éxito desde el primer día.",
+        withAIHeader: "Trading con Capvest AI",
+        withoutAIHeader: "Trading sin Capvest AI",
+        ctaTitle: "¿Listo para operar de forma más inteligente con nosotros?",
+        ctaDesc: "Únase a miles de usuarios que confían en nuestra IA para encontrar oportunidades, gestionar riesgos y automatizar ganancias las 24 horas, los 7 días de la semana.",
+        faqHeader: "Preguntas Frecuentes",
+        faq1Q: "¿Qué es Capvest AI y cómo funciona?",
+        faq1A: "Capvest AI es una plataforma de trading que combina computación cuántica con inteligencia artificial para analizar datos del mercado y ejecutar operaciones. Al aprovechar algoritmos cuánticos, procesa grandes cantidades de información rápidamente e identifica oportunidades de trading que pueden pasar desapercibidas para los sistemas tradicionales. La plataforma está diseñada para ser fácil de usar y accesible tanto para principiantes como para traders experimentados.",
+        faq2Q: "¿Es adecuado para principiantes?",
+        faq2A: "Sí, Capvest AI está diseñado con una interfaz intuitiva que simplifica el trading para usuarios de todos los niveles de experiencia. Los bots de trading automatizados gestionan las operaciones en nombre de los usuarios, reduciendo la necesidad de un profundo conocimiento del mercado, mientras que el soporte está disponible para guiar la configuración y el uso.",
+        faq3Q: "¿Cuál es el depósito mínimo requerido para comenzar a operar con Capvest AI?",
+        faq3A: "Se requiere un depósito mínimo de $50 para activar el trading y acceder a las funciones de la plataforma.",
+        faq4Q: "¿Qué tan segura es la plataforma Capvest AI?",
+        faq4A: "Capvest AI enfatiza la seguridad de los datos y la privacidad del usuario mediante la implementación de fuertes medidas protectoras para salvaguardar la información del usuario y la actividad de trading.",
+        faq5Q: "¿Está Capvest AI afiliado a Elon Musk o respaldado por él?",
+        faq5A: "Capvest AI no está afiliado ni respaldado por Elon Musk. Cualquier afirmación en línea que sugiera tales respaldos es falsa y no está asociada con la plataforma."
+      },
+      fr: {
+        welcome: "Bienvenue sur Capvest AI Trading",
+        createAccount: "Créer votre compte",
+        email: "E-mail",
+        password: "Mot de passe",
+        fullName: "Nom complet",
+        confirmPassword: "Confirmer le mot de passe",
+        signIn: "Se connecter",
+        signUp: "S'inscrire",
+        dontHaveAccount: "Vous n'avez pas de compte ?",
+        alreadyHaveAccount: "Vous avez déjà un compte ?",
+        creatingAccount: "Création du compte…",
+        loggingIn: "Connexion en cours…",
+        processing: "Traitement en cours…",
+        accountCreated: "Compte créé avec succès",
+        accountNotRegistered: "Compte non enregistré. Veuillez vous inscrire d'abord.",
+        confirmPlan: "Confirmer le Plan d'Investissement",
+        confirmProceed: "Confirmer et Procéder",
+        insufficientFunds: "Fonds Insuffisants",
+        insufficientMessage: "Votre solde est de 0,00 $. Veuillez déposer des fonds et réessayer.",
+        depositNow: "Déposer Maintenant",
+        backToPlans: "← Retour aux Plans",
+        tradingTitle: "Moteur de Croissance de Capital Piloté par l'IA",
+        packagesTitle: "Plans d'Investissement Gérés",
+        dashboardTitle: "Tableau de Bord du Portefeuille",
+        depositTitle: "Alimenter votre compte",
+        withdrawTitle: "Retirer des fonds",
+        selectLanguage: "Sélectionner la langue",
+        signUpNow: "S'inscrire Maintenant",
+        infoTitle: "Tradez plus intelligemment avec Capvest AI",
+        infoSubtitle: "Découvrez les outils et technologies qui alimentent notre plateforme de trading de nouvelle génération. Que vous soyez débutant ou investisseur expérimenté, les bots de trading vous donnent un avantage grâce à l'automatisation intelligente, des analyses basées sur les données et un contrôle fluide.",
+        feature1Title: "Prédictions IA Avancées",
+        feature1Desc: "Nos algorithmes analysent des milliards de points de données en temps réel pour identifier des tendances et prédire les mouvements du marché avec une précision inégalée.",
+        feature2Title: "Moteur de Trading Automatisé",
+        feature2Desc: "Définissez vos préférences et laissez Capvest AI exécuter des trades pour vous 24h/24 et 7j/7, avec une rapidité et une efficacité qu'aucun humain ne peut égaler.",
+        feature3Title: "Prenez le contrôle de votre avenir financier",
+        feature3Desc: "Notre plateforme est conçue pour la vitesse, l'intelligence et la précision. Que vous soyez nouveau dans le trading ou que vous souhaitiez améliorer votre stratégie, Capvest AI vous offre tout ce dont vous avez besoin pour réussir dès le premier jour.",
+        withAIHeader: "Trading avec Capvest AI",
+        withoutAIHeader: "Trading sans Capvest AI",
+        ctaTitle: "Prêt à trader plus intelligemment avec nous ?",
+        ctaDesc: "Rejoignez des milliers d'utilisateurs qui font confiance à notre IA pour trouver des opportunités, gérer les risques et automatiser les profits 24h/24 et 7j/7.",
+        faqHeader: "Questions Fréquentes",
+        faq1Q: "Qu'est-ce que Capvest AI et comment fonctionne-t-il ?",
+        faq1A: "Capvest AI est une plateforme de trading qui combine l'informatique quantique et l'intelligence artificielle pour analyser les données du marché et exécuter des trades. En utilisant des algorithmes quantiques, elle traite d'énormes quantités d'informations rapidement et identifie des opportunités de trading que les systèmes traditionnels pourraient manquer. La plateforme est conçue pour être conviviale et accessible aux traders novices et expérimentés.",
+        faq2Q: "Est-elle adaptée aux débutants ?",
+        faq2A: "Oui, Capvest AI est conçue avec une interface intuitive qui simplifie le trading pour les utilisateurs de tous niveaux. Les bots de trading automatisés gèrent les trades à votre place, réduisant le besoin de connaissances approfondies du marché, tandis qu'un support est disponible pour vous guider.",
+        faq3Q: "Quel est le dépôt minimum requis pour commencer à trader avec Capvest AI ?",
+        faq3A: "Un dépôt minimum de 50 $ est requis pour activer le trading et accéder aux fonctionnalités de la plateforme.",
+        faq4Q: "Quel est le niveau de sécurité de la plateforme Capvest AI ?",
+        faq4A: "Capvest AI met l'accent sur la sécurité des données et la confidentialité des utilisateurs en mettant en œuvre de solides mesures de protection pour sauvegarder les informations et l'activité de trading.",
+        faq5Q: "Capvest AI est-il affilié à Elon Musk ou approuvé par lui ?",
+        faq5A: "Capvest AI n'est affilié ni approuvé par Elon Musk. Toute affirmation en ligne suggérant de tels partenariats est fausse et non associée à la plateforme."
+      },
+      de: {
+        welcome: "Willkommen bei Capvest AI Trading",
+        createAccount: "Erstellen Sie Ihr Konto",
+        email: "E-Mail",
+        password: "Passwort",
+        fullName: "Vollständiger Name",
+        confirmPassword: "Passwort bestätigen",
+        signIn: "Anmelden",
+        signUp: "Registrieren",
+        dontHaveAccount: "Sie haben kein Konto?",
+        alreadyHaveAccount: "Sie haben bereits ein Konto?",
+        creatingAccount: "Konto wird erstellt…",
+        loggingIn: "Anmeldung läuft…",
+        processing: "Wird verarbeitet…",
+        accountCreated: "Konto erfolgreich erstellt",
+        accountNotRegistered: "Konto nicht registriert. Bitte zuerst anmelden.",
+        confirmPlan: "Anlageplan Bestätigen",
+        confirmProceed: "Bestätigen und Fortfahren",
+        insufficientFunds: "Unzureichende Mittel",
+        insufficientMessage: "Ihr Kontostand beträgt 0,00 $. Bitte zahlen Sie ein und versuchen Sie es erneut.",
+        depositNow: "Jetzt Einzahlen",
+        backToPlans: "← Zurück zu Plänen",
+        tradingTitle: "KI-gesteuerte Kapitalwachstums-Engine",
+        packagesTitle: "Verwaltete Anlagepläne",
+        dashboardTitle: "Portfolio-Dashboard",
+        depositTitle: "Konto aufladen",
+        withdrawTitle: "Gelder abheben",
+        selectLanguage: "Sprache auswählen",
+        signUpNow: "Jetzt Registrieren",
+        infoTitle: "Handeln Sie intelligenter mit Capvest AI",
+        infoSubtitle: "Entdecken Sie die Tools und Technologien, die unsere Trading-Plattform der nächsten Generation antreiben. Ob Anfänger oder erfahrener Investor – die Trading-Bots verschaffen Ihnen durch intelligente Automatisierung, datengestützte Erkenntnisse und nahtlose Kontrolle einen Vorteil.",
+        feature1Title: "Fortgeschrittene KI-Vorhersagen",
+        feature1Desc: "Unsere Algorithmen analysieren Milliarden von Datenpunkten in Echtzeit, um Muster zu erkennen und Marktbewegungen mit unübertroffener Präzision vorherzusagen.",
+        feature2Title: "Automatisierte Handelsengine",
+        feature2Desc: "Legen Sie Ihre Präferenzen fest und lassen Sie Capvest AI rund um die Uhr für Sie handeln – mit einer Geschwindigkeit und Effizienz, die kein Mensch erreichen kann.",
+        feature3Title: "Übernehmen Sie die Kontrolle über Ihre finanzielle Zukunft",
+        feature3Desc: "Unsere Plattform ist auf Geschwindigkeit, Intelligenz und Präzision ausgelegt. Egal, ob Sie neu im Trading sind oder Ihre Strategie verbessern möchten – Capvest AI bietet Ihnen alles, was Sie brauchen, um von Anfang an erfolgreich zu sein.",
+        withAIHeader: "Trading mit Capvest AI",
+        withoutAIHeader: "Trading ohne Capvest AI",
+        ctaTitle: "Bereit, intelligenter mit uns zu handeln?",
+        ctaDesc: "Schließen Sie sich Tausenden von Nutzern an, die unserer KI vertrauen, um Chancen zu erkennen, Risiken zu managen und Gewinne rund um die Uhr zu automatisieren.",
+        faqHeader: "Häufig gestellte Fragen",
+        faq1Q: "Was ist Capvest AI und wie funktioniert es?",
+        faq1A: "Capvest AI ist eine Handelsplattform, die Quantencomputing mit künstlicher Intelligenz kombiniert, um Marktdaten zu analysieren und Trades auszuführen. Durch den Einsatz quantenbasierter Algorithmen verarbeitet sie riesige Datenmengen schnell und identifiziert Handelschancen, die traditionellen Systemen entgehen könnten. Die Plattform ist benutzerfreundlich und sowohl für Anfänger als auch erfahrene Trader zugänglich.",
+        faq2Q: "Ist es für Anfänger geeignet?",
+        faq2A: "Ja, Capvest AI verfügt über eine intuitive Oberfläche, die das Trading für Nutzer aller Erfahrungsstufen vereinfacht. Automatisierte Trading-Bots führen Trades im Namen der Nutzer durch und reduzieren so den Bedarf an tiefgehendem Marktverständnis. Unterstützung steht zur Einrichtung und Nutzung bereit.",
+        faq3Q: "Welche Mindesteinzahlung ist erforderlich, um mit Capvest AI zu handeln?",
+        faq3A: "Eine Mindesteinzahlung von 50 $ ist erforderlich, um das Trading zu aktivieren und auf die Funktionen der Plattform zuzugreifen.",
+        faq4Q: "Wie sicher ist die Capvest-AI-Plattform?",
+        faq4A: "Capvest AI legt großen Wert auf Datensicherheit und Datenschutz durch starke Schutzmaßnahmen zum Schutz Ihrer Informationen und Handelsaktivitäten.",
+        faq5Q: "Ist Capvest AI mit Elon Musk verbunden oder von ihm empfohlen?",
+        faq5A: "Capvest AI ist weder mit Elon Musk verbunden noch von ihm empfohlen. Alle Online-Aussagen, die solche Verbindungen nahelegen, sind falsch und nicht mit der Plattform assoziiert."
+      },
+      pt: {
+        welcome: "Bem-vindo ao Capvest AI Trading",
+        createAccount: "Crie sua conta",
+        email: "E-mail",
+        password: "Senha",
+        fullName: "Nome completo",
+        confirmPassword: "Confirmar senha",
+        signIn: "Entrar",
+        signUp: "Cadastrar",
+        dontHaveAccount: "Não tem uma conta?",
+        alreadyHaveAccount: "Já tem uma conta?",
+        creatingAccount: "Criando conta…",
+        loggingIn: "Entrando…",
+        processing: "Processando…",
+        accountCreated: "Conta criada com sucesso",
+        accountNotRegistered: "Conta não registrada. Cadastre-se primeiro.",
+        confirmPlan: "Confirmar Plano de Investimento",
+        confirmProceed: "Confirmar e Prosseguir",
+        insufficientFunds: "Fundos Insuficientes",
+        insufficientMessage: "Seu saldo é R$ 0,00. Por favor, deposite fundos e tente novamente.",
+        depositNow: "Depositar Agora",
+        backToPlans: "← Voltar para Planos",
+        tradingTitle: "Motor de Crescimento de Capital com IA",
+        packagesTitle: "Planos de Investimento Gerenciados",
+        dashboardTitle: "Painel da Carteira",
+        depositTitle: "Deposite em sua conta",
+        withdrawTitle: "Sacar fundos",
+        selectLanguage: "Selecionar idioma",
+        signUpNow: "Cadastrar Agora",
+        infoTitle: "Negocie de forma mais inteligente com Capvest AI",
+        infoSubtitle: "Descubra as ferramentas e tecnologias que impulsionam nossa plataforma de negociação de próxima geração. Seja você um iniciante ou um investidor experiente, os bots de negociação lhe dão vantagem com automação inteligente, insights baseados em dados e controle perfeito.",
+        feature1Title: "Previsões Avançadas de IA",
+        feature1Desc: "Nossos algoritmos analisam bilhões de pontos de dados em tempo real para identificar padrões e prever movimentos de mercado com precisão incomparável.",
+        feature2Title: "Motor de Negociação Automatizada",
+        feature2Desc: "Defina suas preferências e deixe o Capvest AI executar negociações para você 24/7, com velocidade e eficiência que nenhum humano pode igualar.",
+        feature3Title: "Assuma o controle do seu futuro financeiro",
+        feature3Desc: "Nossa plataforma foi construída para velocidade, inteligência e precisão. Seja novo no trading ou buscando aprimorar sua estratégia, o Capvest AI oferece tudo o que você precisa para ter sucesso desde o primeiro dia.",
+        withAIHeader: "Negociação com Capvest AI",
+        withoutAIHeader: "Negociação sem Capvest AI",
+        ctaTitle: "Pronto para negociar de forma mais inteligente conosco?",
+        ctaDesc: "Junte-se a milhares de usuários que confiam em nossa IA para encontrar oportunidades, gerenciar riscos e automatizar lucros 24/7.",
+        faqHeader: "Perguntas Frequentes",
+        faq1Q: "O que é Capvest AI e como funciona?",
+        faq1A: "Capvest AI é uma plataforma de negociação que combina computação quântica com inteligência artificial para analisar dados de mercado e executar negociações. Ao aproveitar algoritmos quânticos, processa grandes volumes de informações rapidamente e identifica oportunidades de negociação que podem ser perdidas por sistemas tradicionais. A plataforma é projetada para ser fácil de usar e acessível tanto para iniciantes quanto para traders experientes.",
+        faq2Q: "É adequado para iniciantes?",
+        faq2A: "Sim, o Capvest AI é projetado com uma interface intuitiva que simplifica o trading para usuários de todos os níveis de experiência. Bots de negociação automatizados gerenciam negociações em nome dos usuários, reduzindo a necessidade de conhecimento profundo do mercado, enquanto o suporte está disponível para orientar a configuração e o uso.",
+        faq3Q: "Qual é o depósito mínimo necessário para começar a negociar com Capvest AI?",
+        faq3A: "É necessário um depósito mínimo de $50 para ativar a negociação e acessar os recursos da plataforma.",
+        faq4Q: "Quão segura é a plataforma Capvest AI?",
+        faq4A: "O Capvest AI enfatiza a segurança dos dados e a privacidade do usuário, implementando fortes medidas protetoras para salvaguardar as informações e atividades de negociação.",
+        faq5Q: "O Capvest AI é afiliado ao Elon Musk ou endossado por ele?",
+        faq5A: "O Capvest AI não é afiliado nem endossado pelo Elon Musk. Quaisquer alegações online sugerindo tais endossos são falsas e não estão associadas à plataforma."
+      }
+    };
+
+    // WALLET POOLS (same as before)
+    const walletPools = {
+      usdt: [
+        "TAe883a9ioQXfPygNxU5cMnYNfn6ar4fjG",
+        "TLxeN7fmbQMZuabXNNKcws1qUGmLqnKmiF",
+        "TKcrcExj9ZBN6sYt2fsNEwGR8jG3bXuApL",
+        "TRdFLfz8XsSXuspnku35wHsZCW6U4UedEY",
+        "TBLbbjzzidEgs3ZL7RVRu9hDJ91yzauDeP",
+        "TMVn7aYcRz9WGKRhDQnTTrbWJ2ytRSJ3T7V",
+        "TScrebnxsoU645rZVdPpCorUGwytirz2Ef",
+        "TEMXNbizHpK41ZKXZpvbPbiM9A9ivFWcPH",
+        "TEZCaJP5FgCu7rVwqRf2eje6JSUg2d78vf",
+        "TBzk4RsF2msTKkUeC4NkufpULDoiww2FzE"
+      ],
+      btc: [
+        "bc1qu5uu6c7tmpprqjx6elhz4pksdem850zyydkpaq",
+        "bc1qtf29sfcrm4um62um37n5n04nscqc05wt4q2pe3",
+        "bc1qy0tggnxwlkcpx5rp2duffsxe76x3eycdyje4jg",
+        "bc1qcsvnekfen32zmwu7266t0uj7ps944s5ssvarrr",
+        "bc1qwxt27889l5ahj5gusy4nr9v363l7jcnlr9d3x0",
+        "bc1qjddla2yfgrgx5jmxerpe49pg9ej647egwupm89",
+        "bc1qje47g2d4h26u4pral4r794pn78kqjz3mytgnre",
+        "bc1qjfftdjk82we3cdhrq6cdxyfnr8yc2h83m4ej34",
+        "bc1q8e0anmuj8v88rr3795szjl6c8vyq2t72lsv0z8",
+        "bc1qnekknq9rgg6t50j98nszry94az95ehtts0rcyr"
+      ],
+      eth: [
+        "0x8FAC75C0093517A1B45220273125F6ed0c3325A0",
+        "0x18a6024E279BB6a11Fa0e08e623F3D0E552E17c2",
+        "0x688767f8DF5771f40075Ffd5BB357cb9cA673Adf",
+        "0x5513C223278e4A9576f1Fe07afB841526E3859CB",
+        "0x8C6aD28CD0E823bf4C457f1F7Eb5Dbf8FA45Aa7d",
+        "0xeB2eb3AD3F473151B95997D769D01c26AbB438f4",
+        "0x38FAF556f4da91005905171cD64EAA0732338C64",
+        "0x8476a33E03dCC4DB6F9c1a0497e265C8eBcb679a",
+        "0x0612076129B5dB8b104D9a9e59AF3AA0a4EFdeEf",
+        "0x6233532e5b2945Ce51fAF6136645A731Cfb17249"
+      ],
+      sol: [
+        "HXdP4eS4sidYttqfbazKQ9suyZPxTi5SkKFxvu8G6JMA",
+        "416u1DWCJgYV41prdsdDbWMvKYB8QtGYaPeEM7eCyvMY",
+        "4RKo3b52BbSfvEyZ2B3cKU3UGE9UdxxPQGTixfFxNeYq",
+        "3avCYRXBXuYFYndaR4HXN1sC28m5oXyC75a9JaqYxtbQ",
+        "DCnNqcAWXnkyrLVozemABSpbtDh1VFpRvvihK6XgcQXi",
+        "8HZUGqMq2Z1v2AyzpnyqRcucKuxaCLMqQ3RvJK536Tf4",
+        "DfGV9riuXbk7Zw1xNyJXUMko4v7uhgajfnvAMUvGTTJH",
+        "CUmQ5jRrb3JqWECjNR1cTinAXpUkWS2RyTKPxVpjYTbd",
+        "EBiPjUEbFaUfKajRE4CGDK7oB8SNX82pdMotRdvzwWXD",
+        "3rAfb3rggbJN8wXanTj9seapQ43osyTgX7jZjwvRcEL6"
+      ]
+    };
+
+    let currentUser = null;
+    let currentLang = 'en';
+    let selectedPlan = null;
+
+    // DOM
+    const loginPage = document.getElementById('login-page');
+    const signupPage = document.getElementById('signup-page');
+    const confirmationPage = document.getElementById('confirmation-page');
+    const mainHeader = document.getElementById('mainHeader');
+    const mainContainer = document.getElementById('mainContainer');
+    const mainNav = document.getElementById('mainNav');
+    const universalModal = document.getElementById('universalModal');
+    const loadingModal = document.getElementById('loadingModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalButton1 = document.getElementById('modalButton1');
+    const modalButton2 = document.getElementById('modalButton2');
+    const loadingText = document.getElementById('loadingText');
+    const telegramSupport = document.getElementById('telegramSupport');
+    const settingsIcon = document.getElementById('settingsIcon');
+    const notificationIcon = document.getElementById('notificationIcon');
+    const notificationBadge = document.getElementById('notificationBadge');
+    const telegramIcons = [document.getElementById('telegramIcon'), document.getElementById('telegramIcon2')];
+    const languageModal = document.getElementById('languageModal');
+    const langSelectors = [document.getElementById('langSelector'), document.getElementById('langSelector2')];
+    const authInfoSection = document.getElementById('authInfoSection');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const notificationsList = document.getElementById('notificationsList');
+
+    // UTILS
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function showModal(message, buttonText1, callback1, buttonText2 = null, callback2 = null) {
+      modalMessage.textContent = message;
+      modalButton1.textContent = buttonText1;
+      modalButton1.onclick = () => {
+        universalModal.classList.remove('active');
+        if (callback1) callback1();
+      };
+      if (buttonText2 && callback2) {
+        modalButton2.style.display = 'block';
+        modalButton2.textContent = buttonText2;
+        modalButton2.onclick = () => {
+          universalModal.classList.remove('active');
+          if (callback2) callback2();
+        };
+      } else {
+        modalButton2.style.display = 'none';
+      }
+      universalModal.classList.add('active');
+    }
+
+    function showLoading(text) {
+      loadingText.textContent = text;
+      loadingModal.classList.add('active');
+    }
+
+    function hideLoading() {
+      loadingModal.classList.remove('active');
+    }
+
+    function generateUserId() {
+      return 'CAI-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 8).toUpperCase();
+    }
+
+    function getUserWallet(userId, network) {
+      if (!userId) return walletPools[network][0];
+      let hash = 0;
+      for (let i = 0; i < userId.length; i++) {
+        const char = userId.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      const index = Math.abs(hash) % walletPools[network].length;
+      return walletPools[network][index];
+    }
+    // NOTIFICATION SYSTEM
+    function addNotification(userId, title, message, icon) {
+      const notifications = JSON.parse(localStorage.getItem(`notifications_${userId}`) || '[]');
+      notifications.push({ id: Date.now(), title, message, icon, read: false });
+      localStorage.setItem(`notifications_${userId}`, JSON.stringify(notifications));
+      updateNotificationBadge(userId);
+    }
+
+    function markNotificationsAsRead(userId) {
+      const notifications = JSON.parse(localStorage.getItem(`notifications_${userId}`) || '[]');
+      notifications.forEach(n => n.read = true);
+      localStorage.setItem(`notifications_${userId}`, JSON.stringify(notifications));
+      updateNotificationBadge(userId);
+    }
+
+    function updateNotificationBadge(userId) {
+      const notifications = JSON.parse(localStorage.getItem(`notifications_${userId}`) || '[]');
+      const unread = notifications.filter(n => !n.read).length;
+      if (unread > 0) {
+        notificationBadge.textContent = unread > 9 ? '9+' : unread;
+        notificationBadge.style.display = 'flex';
+      } else {
+        notificationBadge.style.display = 'none';
+      }
+    }
+
+    function renderNotifications(userId) {
+      const notifications = JSON.parse(localStorage.getItem(`notifications_${userId}`) || '[]');
+      let html = '';
+      if (notifications.length === 0) {
+        html = '<p style="text-align:center; opacity:0.7;">No notifications</p>';
+      } else {
+        notifications.slice().reverse().forEach(note => {
+          html += `
+            <div class="notification-item">
+              <div class="notification-icon-box"><i class="fas fa-${note.icon}"></i></div>
+              <div class="notification-content">
+                <h3>${note.title}</h3>
+                <p>${note.message}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+      notificationsList.innerHTML = html;
+    }
+
+    function rebindAllListeners() {
+      const showSignupEl = document.getElementById('showSignup');
+      const showLoginEl = document.querySelectorAll('#showLogin');
+
+      if (showSignupEl) {
+        showSignupEl.onclick = (e) => {
+          e.preventDefault();
+          loginPage.classList.remove('active');
+          signupPage.classList.add('active');
+          authInfoSection.classList.add('active');
+          reinitScrollAnimations();
+        };
+      }
+      showLoginEl.forEach(el => {
+        el.onclick = (e) => {
+          e.preventDefault();
+          signupPage.classList.remove('active');
+          loginPage.classList.add('active');
+          authInfoSection.classList.add('active');
+          reinitScrollAnimations();
+        };
+      });
+
+      const togglePass = document.getElementById('togglePassword');
+      const toggleSignupPass = document.getElementById('toggleSignupPassword');
+      
+      if (togglePass) {
+        togglePass.onclick = () => {
+          const input = document.getElementById('loginPassword');
+          const icon = togglePass.querySelector('i');
+          if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'far fa-eye-slash';
+          } else {
+            input.type = 'password';
+            icon.className = 'far fa-eye';
+          }
+        };
+      }
+      if (toggleSignupPass) {
+        toggleSignupPass.onclick = () => {
+          const input = document.getElementById('signupPassword');
+          const icon = toggleSignupPass.querySelector('i');
+          if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'far fa-eye-slash';
+          } else {
+            input.type = 'password';
+            icon.className = 'far fa-eye';
+          }
+        };
+      }
+
+      document.querySelectorAll('.telegram-icon').forEach(icon => {
+        icon.onclick = () => window.open('https://t.me/CAPVEST', '_blank');
+      });
+      if (telegramSupport) {
+        telegramSupport.onclick = () => window.open('https://t.me/CAPVEST', '_blank');
+      }
+
+      if (settingsIcon) {
+        settingsIcon.onclick = () => {
+          showLoading('Loading settings…');
+          setTimeout(() => {
+            hideLoading();
+            navigateToPage('settings');
+          }, 5000);
+        };
+      }
+
+      if (notificationIcon) {
+        notificationIcon.onclick = () => {
+          if (currentUser) {
+            markNotificationsAsRead(currentUser.userId);
+            showLoading('Loading notifications…');
+            setTimeout(() => {
+              hideLoading();
+              navigateToPage('notifications');
+            }, 3000);
+          }
+        };
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.preventDefault();
+          navigateToPage(btn.dataset.page);
+        };
+      });
+
+      if (logoutBtn) {
+        logoutBtn.onclick = () => {
+          showLoading('Logging out…');
+          setTimeout(() => {
+            hideLoading();
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            resetToAuthPages();
+            setTimeout(() => {
+              rebindAllListeners();
+              reinitScrollAnimations();
+            }, 300);
+          }, 1500);
+        };
+      }
+
+      // Settings form handler
+      const updateBtn = document.getElementById('updateSettingsBtn');
+      if (updateBtn) {
+        updateBtn.onclick = () => {
+          const email = document.getElementById('settingsEmail').value;
+          const name = document.getElementById('settingsName').value.trim();
+          const oldPass = document.getElementById('oldPassword').value;
+          const newPass = document.getElementById('newPassword').value;
+          const confirmPass = document.getElementById('confirmNewPassword').value;
+
+          // Check for empty fields
+          if (!name && !oldPass && !newPass && !confirmPass) {
+            showModal('Empty Field', 'OK');
+            return;
+          }
+
+          if (newPass || confirmPass || oldPass) {
+            if (!oldPass) {
+              showModal('Please enter your current password.', 'OK');
+              return;
+            }
+            if (!newPass || !confirmPass) {
+              showModal('Please fill both new password fields.', 'OK');
+              return;
+            }
+
+            // Validate current password
+            showLoading('Verifying…');
+            setTimeout(() => {
+              if (oldPass !== currentUser.password) {
+                hideLoading();
+                showModal('Current password is incorrect.', 'OK');
+                return;
+              }
+
+              // Validate new password match
+              if (newPass !== confirmPass) {
+                hideLoading();
+                showModal('New passwords do not match.', 'OK');
+                return;
+              }
+
+              if (newPass.length < 6) {
+                hideLoading();
+                showModal('New password must be at least 6 characters long.', 'OK');
+                return;
+              }
+
+              // Update user data
+              const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+              const index = users.findIndex(u => u.email === currentUser.email);
+              if (index !== -1) {
+                users[index].name = name;
+                users[index].password = newPass;
+                localStorage.setItem('registeredUsers', JSON.stringify(users));
+                
+                currentUser.name = name;
+                currentUser.password = newPass;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+              }
+
+              hideLoading();
+              showModal('Details successfully updated', 'OK', () => {
+                navigateToPage('dashboard');
+              });
+            }, 3000);
+          } else {
+            // Only name changed
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const index = users.findIndex(u => u.email === currentUser.email);
+            if (index !== -1) {
+              users[index].name = name;
+              localStorage.setItem('registeredUsers', JSON.stringify(users));
+              currentUser.name = name;
+              localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            showModal('Details successfully updated', 'OK', () => {
+              navigateToPage('dashboard');
+            });
+          }
+        };
+      }
+    }
+
+    function resetToAuthPages() {
+      mainHeader.style.display = 'none';
+      mainContainer.style.display = 'none';
+      mainNav.style.display = 'none';
+      loginPage.style.display = 'block';
+      loginPage.classList.add('active');
+      signupPage.classList.remove('active');
+      authInfoSection.style.display = 'block';
+      authInfoSection.classList.add('active');
+    }
+
+    // LANGUAGE
+    langSelectors.forEach(selector => {
+      selector.addEventListener('click', () => {
+        languageModal.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.language-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const lang = option.dataset.lang;
+        currentLang = lang;
+        applyLanguage(lang);
+        languageModal.classList.remove('active');
+        setTimeout(rebindAllListeners, 100);
+      });
+    });
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      if (!t) return;
+
+      document.querySelector('.login-subtitle').textContent = t.welcome;
+      document.querySelector('#signup-page .login-subtitle').textContent = t.createAccount;
+      
+      const loginLabels = document.querySelectorAll('#loginForm .input-label');
+      if (loginLabels[0]) loginLabels[0].textContent = t.email;
+      if (loginLabels[1]) loginLabels[1].textContent = t.password;
+
+      const signupLabels = document.querySelectorAll('#signupForm .input-label');
+      if (signupLabels[0]) signupLabels[0].textContent = t.fullName;
+      if (signupLabels[1]) signupLabels[1].textContent = t.email;
+      if (signupLabels[2]) signupLabels[2].textContent = t.password;
+      if (signupLabels[3]) signupLabels[3].textContent = t.confirmPassword;
+
+      document.querySelector('.login-btn').textContent = t.signIn;
+      document.querySelectorAll('.login-btn')[1].textContent = t.signUp;
+      document.querySelector('.signup-link').innerHTML = `${t.dontHaveAccount} <a href="#" id="showSignup">${t.signUp}</a>`;
+      document.querySelectorAll('.signup-link')[1].innerHTML = `${t.alreadyHaveAccount} <a href="#" id="showLogin">${t.signIn}</a>`;
+      
+      document.getElementById('confirm-invest-btn').textContent = t.confirmProceed;
+      
+      const langNames = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português' };
+      langSelectors.forEach(sel => {
+        sel.innerHTML = `<i class="fas fa-globe-americas"></i> ${langNames[lang] || 'English'}`;
+      });
+
+      document.getElementById('infoTitle').textContent = t.infoTitle;
+      document.getElementById('infoSubtitle').textContent = t.infoSubtitle;
+      document.getElementById('feature1Title').textContent = t.feature1Title;
+      document.getElementById('feature1Desc').textContent = t.feature1Desc;
+      document.getElementById('feature2Title').textContent = t.feature2Title;
+      document.getElementById('feature2Desc').textContent = t.feature2Desc;
+      document.getElementById('feature3Title').textContent = t.feature3Title;
+      document.getElementById('feature3Desc').textContent = t.feature3Desc;
+      document.getElementById('withAIHeader').textContent = t.withAIHeader;
+      document.getElementById('withoutAIHeader').textContent = t.withoutAIHeader;
+      document.getElementById('ctaTitle').textContent = t.ctaTitle;
+      document.getElementById('ctaDesc').textContent = t.ctaDesc;
+      document.getElementById('faqHeader').textContent = t.faqHeader;
+      document.getElementById('faq1Q').textContent = t.faq1Q;
+      document.getElementById('faq1A').textContent = t.faq1A;
+      document.getElementById('faq2Q').textContent = t.faq2Q;
+      document.getElementById('faq2A').textContent = t.faq2A;
+      document.getElementById('faq3Q').textContent = t.faq3Q;
+      document.getElementById('faq3A').textContent = t.faq3A;
+      document.getElementById('faq4Q').textContent = t.faq4Q;
+      document.getElementById('faq4A').textContent = t.faq4A;
+      document.getElementById('faq5Q').textContent = t.faq5Q;
+      document.getElementById('faq5A').textContent = t.faq5A;
+
+      setTimeout(() => {
+        rebindAllListeners();
+        reinitScrollAnimations();
+      }, 100);
+    }
+
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+
+      showLoading(translations[currentLang].processing);
+      setTimeout(() => {
+        const user = users.find(u => u.email === email && u.password === pass);
+        hideLoading();
+        if (!user) {
+          showModal(
+            translations[currentLang].accountNotRegistered,
+            translations[currentLang].signUpNow,
+            () => {
+              loginPage.classList.remove('active');
+              signupPage.classList.add('active');
+              authInfoSection.classList.add('active');
+              rebindAllListeners();
+              reinitScrollAnimations();
+            }
+          );
+          return;
+        }
+
+        showLoading(translations[currentLang].loggingIn);
+        setTimeout(() => {
+          hideLoading();
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          currentUser = user;
+          showMainContent();
+          updateNotificationBadge(user.userId);
+        }, 15000);
+      }, 5000);
+    });
+    // SIGNUP
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      if (pass.length < 6) {
+        showModal('Password must be at least 6 characters long.', 'OK');
+        return;
+      }
+
+      if (pass !== confirm) {
+        showModal('Passwords do not match.', 'OK');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+      
+      if (users.some(u => u.email === email)) {
+        showLoading(translations[currentLang].processing);
+        setTimeout(() => {
+          hideLoading();
+          showModal('Email already registered.', 'OK');
+        }, 5000);
+        return;
+      }
+
+      const userId = generateUserId();
+      const newUser = { name, email, password: pass, userId, balance: 10, pnl: 0, plan: null };
+      users.push(newUser);
+      localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+      // Add welcome bonus notification
+      addNotification(userId, 'Welcome Bonus!', 'A $10 welcome bonus has been added to your account.', 'gift');
+
+      showLoading(translations[currentLang].creatingAccount);
+      setTimeout(() => {
+        hideLoading();
+        showModal(
+          translations[currentLang].accountCreated,
+          'Continue to Dashboard',
+          () => {
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            currentUser = newUser;
+            showMainContent();
+
+            // Add second notification after 5 seconds
+            setTimeout(() => {
+              addNotification(
+                userId,
+                'Start Earning Weekly!',
+                `Welcome, ${name}! Activate an investment plan to start earning weekly returns with Capvest AI.`,
+                'chart-line'
+              );
+              if (document.getElementById('mainHeader').style.display !== 'none') {
+                updateNotificationBadge(userId);
+              }
+            }, 5000);
+          }
+        );
+      }, 15000);
+    });
+
+    // PACKAGE SELECTION
+    function selectPackage(amount, planName, earnings) {
+      selectedPlan = { amount, planName, earnings };
+      document.getElementById('confirm-plan-name').textContent = planName + ' Plan';
+      document.getElementById('confirm-amount').textContent = '$' + amount.toLocaleString();
+      document.getElementById('confirm-earnings').textContent = 'Weekly Earnings: ' + earnings;
+      navigateTo('confirmation');
+    }
+
+    // CONFIRM INVESTMENT
+    document.getElementById('confirm-invest-btn').addEventListener('click', () => {
+      const balance = currentUser?.balance || 0;
+      if (balance < selectedPlan.amount) {
+        showLoading(translations[currentLang].processing);
+        setTimeout(() => {
+          hideLoading();
+          showModal(
+            'Insufficient Funds',
+            'OK',
+            null,
+            'Deposit Now',
+            () => navigateTo('deposit')
+          );
+        }, 3000);
+        return;
+      }
+      navigateTo('deposit');
+    });
+
+    // WITHDRAW FORM - ALWAYS 4s spinner
+    document.getElementById('withdrawForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Always show 4s loading first
+      showLoading(translations[currentLang].processing);
+      setTimeout(() => {
+        const email = document.getElementById('withdrawEmail').value.trim().toLowerCase();
+        const addr = document.getElementById('withdrawWallet').value.trim();
+        const amount = parseFloat(document.getElementById('withdrawAmount').value);
+        const balance = currentUser?.balance || 0;
+
+        hideLoading();
+
+        if (balance <= 0) {
+          showModal(
+            'Insufficient Funds',
+            'OK',
+            null,
+            'Deposit Now',
+            () => navigateTo('deposit')
+          );
+          return;
+        }
+
+        if (!email || !addr || !amount || amount < 50) {
+          showModal('Please fill all fields correctly. Minimum withdrawal: $50.', 'OK');
+          return;
+        }
+
+        if (currentUser && currentUser.email !== email) {
+          showModal('Email does not match your registered account.', 'OK');
+          return;
+        }
+
+        if (amount > balance) {
+          showModal('Withdrawal amount exceeds available balance.', 'OK');
+          return;
+        }
+
+        showModal('Withdrawal request submitted. Check your email to confirm.', 'OK');
+        document.getElementById('withdrawForm').reset();
+      }, 4000); // ← 4 seconds for ALL cases
+    });
+
+    // COPY ADDRESS
+    function copyAddress(addr) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(() => {
+          showToast('Address copied to clipboard');
+        }).catch(() => {
+          fallbackCopyText(addr);
+        });
+      } else {
+        fallbackCopyText(addr);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      textArea.style.top = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        const success = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (success) {
+          showToast('Address copied to clipboard');
+        } else {
+          showModal('Failed to copy address.', 'OK');
+        }
+      } catch (err) {
+        document.body.removeChild(textArea);
+        showModal('Failed to copy address.', 'OK');
+      }
+    }
+
+    // Confirm Deposit Button
+    function confirmDeposit(network) {
+      showLoading('Processing…');
+      setTimeout(() => {
+        hideLoading();
+        showModal('Deposit Awaiting confirmation', 'OK');
+      }, 5000);
+    }
+
+    // Render Deposit UI
+    function renderDepositUI() {
+      const section = document.getElementById('walletDisplaySection');
+      const networks = ['usdt', 'btc', 'eth', 'sol'];
+      const labels = {
+        usdt: 'USDT (TRC20)',
+        btc: 'Bitcoin (BTC)',
+        eth: 'Ethereum (USDT ERC20)',
+        sol: 'Solana (SOL)'
+      };
+
+      let html = '';
+      networks.forEach(net => {
+        const addr = getUserWallet(currentUser.userId, net);
+        const isActive = net === 'usdt' ? 'block' : 'none';
+        html += `
+          <div class="card" id="${net}WalletCard" style="display:${isActive};">
+            <h3>${labels[net]} Deposit Address</h3>
+            <div class="wallet-display">${addr}</div>
+            <button class="btn" onclick="copyAddress('${addr}')">
+              Copy Address
+            </button>
+            <button class="btn btn-outline" style="margin-top:12px;" onclick="confirmDeposit('${net}')">
+              I've completed the Deposit
+            </button>
+          </div>
+        `;
+      });
+      section.innerHTML = html;
+
+      document.querySelectorAll('.network-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.network-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const net = btn.dataset.network;
+          networks.forEach(n => {
+            document.getElementById(`${n}WalletCard`).style.display = n === net ? 'block' : 'none';
+          });
+        };
+      });
+    }
+    // NAVIGATION
+    function navigateTo(page) {
+      navigateToPage(page);
+    }
+
+    function navigateToPage(pageId) {
+      const pages = {
+        trading: 'trading-page',
+        packages: 'packages-page',
+        dashboard: 'dashboard-page',
+        deposit: 'deposit-page',
+        withdraw: 'withdraw-page',
+        confirmation: 'confirmation-page',
+        settings: 'settings-page',
+        notifications: 'notifications-page'
+      };
+
+      Object.values(pages).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+
+      const target = document.getElementById(pages[pageId]);
+      if (target) target.classList.add('active');
+
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach(btn => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      window.scrollTo(0, 0);
+      setTimeout(reinitScrollAnimations, 300);
+
+      // Load settings or notifications data
+      if (pageId === 'settings' && currentUser) {
+        document.getElementById('settingsEmail').value = currentUser.email;
+        document.getElementById('settingsName').value = currentUser.name;
+        document.getElementById('oldPassword').value = '';
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmNewPassword').value = '';
+      }
+
+      if (pageId === 'notifications' && currentUser) {
+        renderNotifications(currentUser.userId);
+      }
+    }
+
+    // SHOW MAIN CONTENT
+    function showMainContent() {
+      loginPage.style.display = 'none';
+      signupPage.style.display = 'none';
+      authInfoSection.style.display = 'none';
+      mainHeader.style.display = 'flex';
+      mainContainer.style.display = 'block';
+      if (window.innerWidth < 768) {
+        mainNav.style.display = 'flex';
+      }
+      initApp();
+      navigateToPage('dashboard');
+    }
+
+    // INIT APP
+    function initApp() {
+      if (currentUser) {
+        document.getElementById('dashboard-user-name').textContent = currentUser.name;
+        document.getElementById('dashboard-user-id').textContent = `ID: ${currentUser.userId}`;
+        document.getElementById('total-balance').textContent = `$${(currentUser.balance || 0).toFixed(2)}`;
+        document.getElementById('weekly-pnl').textContent = `$${(currentUser.pnl || 0).toFixed(2)}`;
+        document.getElementById('active-plan').textContent = currentUser.plan || 'None';
+
+        // Initialize notifications
+        updateNotificationBadge(currentUser.userId);
+      }
+
+      if (document.getElementById('deposit-page')) {
+        renderDepositUI();
+      }
+
+      // TICKER & LIVE ACTIVITY (same as before)
+      const assets = [
+        { symbol: 'BTC/USD', price: 67240, change: 1.2 },
+        { symbol: 'ETH/USD', price: 3420, change: -0.8 },
+        { symbol: 'SOL/USD', price: 178, change: 2.4 },
+        { symbol: 'XRP/USD', price: 0.52, change: 0.3 },
+        { symbol: 'ADA/USD', price: 0.48, change: -1.1 },
+        { symbol: 'DOT/USD', price: 7.82, change: 1.9 },
+        { symbol: 'LINK/USD', price: 14.30, change: 0.7 },
+        { symbol: 'AVAX/USD', price: 36.40, change: 3.2 }
+      ];
+
+      function initTicker() {
+        const ticker = document.getElementById('marketTicker');
+        let html = '';
+        assets.forEach(asset => {
+          const cls = asset.change >= 0 ? 'ticker-up' : 'ticker-down';
+          const sign = asset.change >= 0 ? '+' : '';
+          html += `<div class="ticker-item">
+            <span>${asset.symbol}</span>
+            <span>$${asset.price.toLocaleString()}</span>
+            <span class="${cls}">${sign}${asset.change.toFixed(1)}%</span>
+          </div>`;
+        });
+        ticker.innerHTML = html + html;
+      }
+
+      const withdrawalAmounts = [
+        50, 90, 120, 198, 250, 310, 380, 442, 550, 590,
+        60, 70, 820, 892, 850, 105, 50, 1000, 130, 139,
+        147, 170, 165, 175, 185, 293, 350, 470, 560, 845,
+        130, 150, 220, 270, 320, 330, 447, 510, 630, 720,
+        88, 940, 150, 140, 125, 180, 160, 170, 190, 200
+      ];
+
+      const commonNames = ['mike', 'sarah', 'james', 'emma', 'david', 'lisa', 'robert', 'anna', 'chris', 'olivia',
+        'daniel', 'claire', 'ryan', 'nina', 'eric', 'tina', 'paul', 'kate', 'mark', 'boe', 'alex', 'mia', 'leo', 'ava',
+        'noah', 'ella', 'luke', 'zoe', 'jack', 'ivy', 'max', 'ruby'];
+
+      const domains = ['gmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'protonmail.com'];
+
+      function maskEmailRealistic() {
+        const name = commonNames[Math.floor(Math.random() * commonNames.length)];
+        const domain = domains[Math.floor(Math.random() * domains.length)];
+        return `${name}*****@${domain}`;
+      }
+
+      function getRandomMinutes() {
+        return Math.floor(Math.random() * 7) + 2;
+      }
+
+      function generateActivityItem() {
+        const isWithdraw = Math.random() > 0.45;
+        const minutesAgo = getRandomMinutes();
+
+        if (isWithdraw) {
+          const amount = withdrawalAmounts[Math.floor(Math.random() * withdrawalAmounts.length)];
+          const email = maskEmailRealistic();
+          return `
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fas fa-wallet"></i></div>
+              <div>
+                <div class="activity-text">${email} withdrew $${amount.toLocaleString()}</div>
+                <div class="activity-time">${minutesAgo} minutes ago</div>
+              </div>
+            </div>
+          `;
+        } else {
+          const plans = ['Micro Plan', 'Starter Plan', 'Momentum Plan', 'Growth Plan', 'Accelerator Plan', 'Elite Plan', 'Platinum Plan'];
+          const plan = plans[Math.floor(Math.random() * plans.length)];
+          const email = maskEmailRealistic();
+          return `
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fas fa-layer-group"></i></div>
+              <div>
+                <div class="activity-text">${email} activated ${plan}</div>
+                <div class="activity-time">${minutesAgo} minutes ago</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function updateLiveActivity() {
+        const feed = document.getElementById('liveActivityFeed');
+        if (!feed) return;
+        let html = '';
+        for (let i = 0; i < 3; i++) {
+          html += generateActivityItem();
+        }
+        feed.innerHTML = html;
+      }
+
+      initTicker();
+      updateLiveActivity();
+      setInterval(updateLiveActivity, 10000);
+    }
+
+    // SCROLL ANIMATIONS
+    function initScrollAnimations() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('appear');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const fadeElements = document.querySelectorAll(`
+        .card, 
+        .package-card, 
+        .feature-card, 
+        .metric-card, 
+        .comparison-col,
+        .login-card,
+        .certification,
+        .trusted-by,
+        .faq-item,
+        .cta-banner,
+        h1, h2, h3
+      `);
+
+      fadeElements.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add('appear');
+        } else {
+          el.classList.add('fade-in');
+          observer.observe(el);
+        }
+      });
+    }
+
+    function reinitScrollAnimations() {
+      document.querySelectorAll('.fade-in, .appear').forEach(el => {
+        el.classList.remove('appear');
+      });
+      setTimeout(initScrollAnimations, 100);
+    }
+
+    // ON LOAD
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+      currentUser = JSON.parse(savedUser);
+      showMainContent();
+    } else {
+      loginPage.classList.add('active');
+      authInfoSection.classList.add('active');
+    }
+
+    setTimeout(() => {
+      rebindAllListeners();
+      initScrollAnimations();
+    }, 300);
+  </script>
+</body>
+</html>
